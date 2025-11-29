@@ -15,17 +15,22 @@ Notes:
     You can implement the queue with a linked list or an array. 
     Do not change the public function prototypes.
 *********************************************************************/
-class TrainQueue 
+class TrainQueue
 {
     private:
-        struct Train 
+        struct Train
         {
-            int iTrainNumber;       // Train number
-            string szDestination;   // Train destination
-            string szDepartureTime; // Departure time (e.g., "10:30 AM")
-            int iPassengers;        // Number of passengers
+            int iTrainNumber;
+            string szDestination;
+            string szDepartureTime;
+            int iPassengers;
         };
-        
+
+        static const int MAX_SIZE = 100;
+        Train queueArr[MAX_SIZE];
+        int iFront;
+        int iRear;
+        int iCount;
 
     public:
         TrainQueue();
@@ -48,16 +53,19 @@ Notes:
     You can implement the stack with a linked list or an array. 
     Do not change the public function prototypes.
 *********************************************************************/
-class MaintenanceStack 
+class MaintenanceStack
 {
     private:
-        struct MaintenanceRequest 
+        struct MaintenanceRequest
         {
-            int iRequestNumber;     // Maintenance request number
-            string szIssue;         // Description of the issue
-            string szReporter;      // Staff member reporting the issue
+            int iRequestNumber;
+            string szIssue;
+            string szReporter;
         };
 
+        static const int MAX_SIZE = 100;
+        MaintenanceRequest stackArr[MAX_SIZE];
+        int iTop;
 
     public:
         MaintenanceStack();

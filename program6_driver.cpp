@@ -1,19 +1,5 @@
 #include "program6.h"
 
-/*********************************************************************
-void displayMenu(string szMenuName, string szChoicesArr[], int iChoices)
-Purpose:
-    Function to display the menu choices of a provided menu
-Parameters:
-    I   string szMenuName       Title of the displayed menu
-    I   string szChoicesArr     Menu choices to be displayed
-    I   int iChoices            Number of menu choices    
-Return Value:
-    -
-Notes:
-    Menu options are displayed starting at 1
-    The last menu option should always be displayed as -1
-*********************************************************************/
 void displayMenu(string szMenuName, string szChoicesArr[], int iChoices)
 {
     cout << szMenuName << endl;
@@ -28,26 +14,10 @@ void displayMenu(string szMenuName, string szChoicesArr[], int iChoices)
     cout << szBreakMessage << endl;
 }
 
-/*********************************************************************
-File name: program6_driver.cpp
-Author: <Insert Name>
-Date: <Insert Date>
-
-Purpose:
-    Program driver for program 6.
-Command Parameters:
-    -
-Input:
-    Various menu options
-Results:
-    -
-Notes:
-    This does not validate any input
-*********************************************************************/
-int main() 
-{ 
+int main()
+{
     string szMenuName = "\nRailway Station Management System";
-    string szMenuChoicesArr[9] = 
+    string szMenuChoicesArr[9] =
     {
         "Add a new train departure",
         "View the next train",
@@ -60,7 +30,104 @@ int main()
         "Exit"
     };
 
-	cout << "Todo: Implement Driver" << endl;
+    TrainQueue trainQueue;
+    MaintenanceStack maintenanceStack;
+    int iChoice;
+    int iTrainNum;
+    string szDest;
+    string szTime;
+    int iPassengers;
+    int iReqNum;
+    string szIssue;
+    string szReporter;
 
-	return 0;
+    do
+    {
+        displayMenu(szMenuName, szMenuChoicesArr, 9);
+        cout << "Select an option: ";
+        cin >> iChoice;
+
+        if (iChoice == 1)
+        {
+            cout << "Enter train number: ";
+            cin >> iTrainNum;
+            cin.ignore();
+            cout << "Enter destination: ";
+            getline(cin, szDest);
+            cout << "Enter departure time: ";
+            getline(cin, szTime);
+            cout << "Enter passenger count: ";
+            cin >> iPassengers;
+            trainQueue.enqueueTrain(iTrainNum, szDest, szTime, iPassengers);
+            cout << "Train added to queue." << endl;
+        }
+        else if (iChoice == 2)
+        {
+            cout << "Peeking the next train:" << endl;
+            trainQueue.peekTrain();
+        }
+        else if (iChoice == 3)
+        {
+            if (!trainQueue.isEmpty())
+            {
+                cout << "Processing the next train:" << endl;
+                cout << trainQueue.dequeueTrain() << endl;
+            }
+            else
+            {
+                cout << "Train queue is empty." << endl;
+            }
+        }
+        else if (iChoice == 4)
+        {
+            while (!trainQueue.isEmpty())
+            {
+                trainQueue.dequeueTrain();
+            }
+            cout << "All train departures cleared." << endl;
+        }
+        else if (iChoice == 5)
+        {
+            cout << "Enter request number: ";
+            cin >> iReqNum;
+            cin.ignore();
+            cout << "Enter maintenance issue: ";
+            getline(cin, szIssue);
+            cout << "Enter staff reporter name: ";
+            getline(cin, szReporter);
+            maintenanceStack.pushRequest(iReqNum, szIssue, szReporter);
+            cout << "Maintenance request added to stack." << endl;
+        }
+        else if (iChoice == 6)
+        {
+            cout << "Peeking the latest maintenance request:" << endl;
+            maintenanceStack.peekRequest();
+        }
+        else if (iChoice == 7)
+        {
+            if (!maintenanceStack.isEmpty())
+            {
+                cout << "Resolving the latest maintenance request:" << endl;
+                cout << maintenanceStack.popRequest() << endl;
+            }
+            else
+            {
+                cout << "Maintenance stack is empty." << endl;
+            }
+        }
+        else if (iChoice == 8)
+        {
+            while (!maintenanceStack.isEmpty())
+            {
+                maintenanceStack.popRequest();
+            }
+            cout << "All maintenance requests cleared." << endl;
+        }
+        else if (iChoice == -1)
+        {
+            cout << "Exiting program." << endl;
+        }
+    } while (iChoice != -1);
+
+    return 0;
 }
